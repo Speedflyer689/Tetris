@@ -10,16 +10,15 @@
 #define DOWN 's'
 #define LEFT 'a'
 #define RIGHT 'd'
-#define QUIT '\e'
+#define QUIT '\033'
 #define PAUSE 'p'
 
 int COLOR = 46, BLANK = 7;
 int board[B_SIZE], shadow[B_SIZE];
 
-int main() {
+int main(void) {
     hidecursor();
     int *ptr = board, i = 0;
-    int rotation = 0;
     for (i = B_SIZE; i; i--) {
         *ptr++ = i < 25 || i % B_COLS < 2 ? COLOR : 0;
     }
@@ -40,7 +39,6 @@ int main() {
         int j = rand() % N;
         int posY = 1;
         int posX = 5;
-        int pos = B_COLS + 5;
         int rot = 0;
         key = '\0';
 

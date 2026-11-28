@@ -4,7 +4,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#ifdef __linux__
+#if defined(__linux__) || defined(__APPLE__)
 #include <fcntl.h>
 #include <termios.h>
 
@@ -69,7 +69,7 @@ char get_char(int seconds) {
     return c;
 }
 
-#elif _WIN32
+#elif defined(_WIN32)
 #include <conio.h>
 #include <windows.h>
 
@@ -167,7 +167,7 @@ int update(int *board, int *shadow, int gravity) {
             if (board[y * B_COLS + x] - shadow[y * B_COLS + x]) {
                 shadow[y * B_COLS + x] = board[y * B_COLS + x];
                 gotoxy(x * 2 + 28, y);
-                printf("\e[%dm  ", board[y * B_COLS + x]);
+                printf("\033[%dm  ", board[y * B_COLS + x]);
             }
         }
     }
